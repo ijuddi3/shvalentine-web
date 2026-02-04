@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Soph 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(#ffe6f0, #fff);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      width: 260px;
+      height: 80px;
+      margin: 0 auto;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      animation: pulse 1.5s infinite;
+      position: absolute;
+      left: 0;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+      right: 0;
+    }
+
+    /* Penguin jump */
+    @keyframes happyJump {
+      0%   { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-25px) rotate(-2deg); }
+      50%  { transform: translateY(0) rotate(2deg); }
+      75%  { transform: translateY(-15px) rotate(-1deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* Yes button pulse */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <img id="penguin" src="penguin.png" width="180" alt="Penguin holding heart">
+
+    <h1 id="question">Soph, will you be my Valentine? 🌹</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 😗</button>
+      <button id="no">No 🫣</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const penguin = document.getElementById("penguin");
+    const question = document.getElementById("question");
+
+    noButton.addEventListener("mouseenter", () => {
+      const x = Math.random() * 180 - 90;
+      const y = Math.random() * 80 - 40;
+      noButton.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesButton.addEventListener("click", () => {
+      confetti({
+        particleCount: 180,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+
+      question.innerText = "See you in a month 😁❤️";
+      penguin.style.animation = "happyJump 0.8s infinite";
+
+      noButton.style.display = "none";
+      yesButton.style.animation = "none";
+    });
+  </script>
+</body>
+</html>
